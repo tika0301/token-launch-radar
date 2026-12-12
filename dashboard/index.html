@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Launch Radar — what a launch would be worth</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="hero">
+  <div class="hero-text">
+    <p class="kicker">TOKEN LAUNCH RADAR</p>
+    <h1>What would the token be worth<br>if it launched today?</h1>
+    <p class="sub">Every protocol that records no token, ranked by implied launch
+    value — anchored in what the market already pays per TVL dollar for
+    comparable live tokens, not in hype. The house watchlist is the floor;
+    the early finds below it are flagged.</p>
+    <p class="honesty">Implied value is this board's claim if a token launched at
+    today's record. It is not a prediction that one will. A protocol
+    <em>records</em> no token — that record is not proof it has none.</p>
+  </div>
+  <div class="stats" id="stats"></div>
+</header>
+
+<section class="model panel">
+  <h2>The model, in one line</h2>
+  <p class="formula">implied value = TVL &times; category multiple &times; momentum
+  &times; breadth &times; age &times; size discount</p>
+  <div class="model-grid">
+    <div><strong>Category multiple</strong><span>Median market-cap / TVL of tokenized
+    protocols in the same category in this snapshot, shrunk toward the global
+    median so thin categories cannot shout.</span></div>
+    <div><strong>Momentum</strong><span>7-day TVL change at half strength, capped.
+    Bleeding into a launch is worth less; compounding is worth more.</span></div>
+    <div><strong>Breadth &amp; age</strong><span>+1.5% per extra chain. Listed under
+    180 days scores up (points window); years tokenless scores down.</span></div>
+    <div><strong>Size discount</strong><span>mcap/TVL compresses as protocols grow,
+    so a $2.7B curator does not mechanically outrank the board.</span></div>
+  </div>
+</section>
+
+<section class="controls panel">
+  <label>Search <input id="q" type="search" placeholder="protocol, category, chain"></label>
+  <label>Category <select id="cat"><option value="">All categories</option></select></label>
+  <label>Tier <select id="tier">
+    <option value="">All tiers</option><option>A</option><option>B</option><option>C</option>
+  </select></label>
+  <label>View <select id="view">
+    <option value="">Whole board</option>
+    <option value="watchlist">Watchlist only</option>
+    <option value="early">Early finds only</option>
+  </select></label>
+  <label>Sort <select id="sort">
+    <option value="rank">Implied value</option>
+    <option value="tvl">TVL</option>
+    <option value="momentum">7d momentum</option>
+    <option value="confidence">Confidence</option>
+  </select></label>
+  <span id="count" class="count"></span>
+</section>
+
+<main class="layout">
+  <section class="board panel">
+    <table>
+      <thead><tr>
+        <th>#</th><th>Protocol</th><th>Category</th><th class="num">TVL</th>
+        <th class="num">7d</th><th class="num">Multiple</th>
+        <th class="num">Implied value</th><th>Tier</th><th></th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p class="foot" id="foot"></p>
+  </section>
+  <aside class="detail panel" id="detail">
+    <p class="detail-empty">Pick a protocol to see its value breakdown and
+    the concrete steps to farm it before or after a launch.</p>
+  </aside>
+</main>
+
+<footer>
+  <p>Snapshot data: DefiLlama via the sealed make.fun snapshot. Farm steps are
+  positioning ideas, not financial advice; every position can lose money or be
+  locked. Verify official channels before connecting a wallet.</p>
+</footer>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
